@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-accent: #FF3E00; /* High-energy sports orange */
+  --color-bg: var(--color-bg);
+  --color-ink: var(--color-ink);
+  --color-border: var(--color-border);
+  --color-muted: var(--color-muted);
+  --color-glass: var(--color-glass);
+}
+
+:root {
+  --color-bg: #FFFFFF;
+  --color-ink: #0A0A0A;
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-muted: rgba(0, 0, 0, 0.6);
+  --color-glass: rgba(255, 255, 255, 0.8);
+}
+
+.dark {
+  --color-bg: #0A0A0A;
+  --color-ink: #FFFFFF;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-muted: rgba(255, 255, 255, 0.6);
+  --color-glass: rgba(10, 10, 10, 0.8);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+.text-massive {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 18vw, 24rem);
+  line-height: 0.82;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink);
+}
+
+.marquee-container {
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.marquee-content {
+  display: flex;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.data-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .data-row {
+    grid-template-columns: 60px 1.5fr 1fr 1fr;
+  }
+}
+
+.data-row:hover {
+  background: var(--color-accent);
+  color: #000;
+}
+
+.col-header {
+  font-family: "Georgia", serif;
+  font-style: italic;
+  font-size: 11px;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-value {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
